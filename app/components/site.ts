@@ -15,6 +15,12 @@ export const PARTNERS = [
     href: "https://www.cto.mil/",
   },
   {
+    name: "Ohio National Guard",
+    short: "OHNG",
+    kind: "Military",
+    href: "https://ong.ohio.gov/",
+  },
+  {
     name: "Parallax Advanced Research",
     short: "Parallax",
     kind: "Research",
