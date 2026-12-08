@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { JOIN_URL } from "./components/site";
+import { JOIN_URL, PARTNERS } from "./components/site";
 import FaqList from "./components/FaqList";
 
 export default function Home() {
@@ -52,6 +52,33 @@ export default function Home() {
             <div className="who-rule" aria-hidden="true"></div>
             <p className="who-copy">Buckeye Defense connects students across disciplines who are interested in defense, emerging technology, and national security. The club hosts programming, discussions, and opportunities for members to learn from guests, explore career paths, and stay informed about developments in the field.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="partners" id="partners">
+        <div className="container">
+          <div className="short-rule" aria-hidden="true"></div>
+          <p className="section-mono-label">SUPPORTED BY</p>
+          <h2 className="section-title partners-title">Partners</h2>
+          <p className="partners-copy reveal-fade">Buckeye Defense works with organizations across government, the military, research, and Ohio State. Their support funds student projects and connects members with mentors working on real defense problems.</p>
+          <ul className="partners-grid">
+            {PARTNERS.map((p, i) => (
+              <li key={p.short} className="partner-cell reveal-fade" style={{ transitionDelay: `${i * 80}ms` }}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="partner-tile">
+                  <span className="partner-kind">{p.kind}</span>
+                  {p.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="partner-logo" src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.name} loading="lazy" />
+                  ) : (
+                    <>
+                      <span className="partner-short">{p.short}</span>
+                      <span className="partner-name">{p.name}</span>
+                    </>
+                  )}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
