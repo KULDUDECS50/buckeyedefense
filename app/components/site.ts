@@ -29,6 +29,7 @@ export const PARTNERS: Partner[] = [
     short: "OHNG",
     kind: "Military",
     href: "https://ong.ohio.gov/",
+    logo: { src: "/partners/ohng.png", width: 148, height: 164 },
   },
   {
     name: "Parallax Advanced Research",
