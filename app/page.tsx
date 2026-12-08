@@ -60,14 +60,21 @@ export default function Home() {
           <div className="short-rule" aria-hidden="true"></div>
           <p className="section-mono-label">SUPPORTED BY</p>
           <h2 className="section-title partners-title">Partners</h2>
-          <p className="partners-copy reveal-fade">Buckeye Defense works with organizations across government and research. Their support funds student projects and connects members with mentors working on real defense problems.</p>
+          <p className="partners-copy reveal-fade">Buckeye Defense works with organizations across government, the military, research, and Ohio State. Their support funds student projects and connects members with mentors working on real defense problems.</p>
           <ul className="partners-grid">
             {PARTNERS.map((p, i) => (
               <li key={p.short} className="partner-cell reveal-fade" style={{ transitionDelay: `${i * 80}ms` }}>
                 <a href={p.href} target="_blank" rel="noopener noreferrer" className="partner-tile">
                   <span className="partner-kind">{p.kind}</span>
-                  <span className="partner-short">{p.short}</span>
-                  <span className="partner-name">{p.name}</span>
+                  {p.logo ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="partner-logo" src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.name} loading="lazy" />
+                  ) : (
+                    <>
+                      <span className="partner-short">{p.short}</span>
+                      <span className="partner-name">{p.name}</span>
+                    </>
+                  )}
                 </a>
               </li>
             ))}
