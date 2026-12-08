@@ -1112,7 +1112,7 @@
       margin-top: 76px;
       list-style: none;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       border-top: 1px solid var(--rule-update);
       border-left: 1px solid var(--rule-update);
     }
@@ -1161,7 +1161,7 @@
       width: auto;
       height: auto;
       max-width: 100%;
-      max-height: 84px;
+      max-height: 96px;
       object-fit: contain;
     }
 

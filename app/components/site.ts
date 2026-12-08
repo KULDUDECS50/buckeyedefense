@@ -5,7 +5,7 @@ type Partner = {
   name: string;
   short: string;
   kind: string;
-  href: string;
+  href?: string;
   /** Optional logo in /public/partners. Without one the tile shows the short name as text. */
   logo?: { src: string; width: number; height: number };
 };
@@ -23,6 +23,7 @@ export const PARTNERS: Partner[] = [
     short: "OUSW(R&E)",
     kind: "Government",
     href: "https://www.cto.mil/",
+    logo: { src: "/partners/ouswre.png", width: 172, height: 173 },
   },
   {
     name: "Ohio National Guard",
@@ -36,23 +37,40 @@ export const PARTNERS: Partner[] = [
     short: "Parallax",
     kind: "Research",
     href: "https://parallaxresearch.org/",
+    logo: { src: "/partners/parallax.png", width: 1460, height: 771 },
   },
   {
     name: "Griffiss Institute",
     short: "Griffiss",
     kind: "Research",
     href: "https://www.griffissinstitute.org/",
+    logo: { src: "/partners/griffiss.png", width: 296, height: 199 },
   },
   {
     name: "Institute for Cybersecurity and Digital Trust",
     short: "ICDT",
     kind: "Ohio State",
     href: "https://icdt.osu.edu/",
+    logo: { src: "/partners/icdt.png", width: 370, height: 66 },
   },
   {
     name: "ElectroScience Laboratory",
     short: "ESL",
     kind: "Ohio State",
     href: "https://electroscience.osu.edu/",
+    logo: { src: "/partners/esl.png", width: 190, height: 188 },
+  },
+  {
+    name: "ParaWave",
+    short: "ParaWave",
+    kind: "Industry",
+    logo: { src: "/partners/parawave.png", width: 185, height: 36 },
+  },
+  {
+    name: "Johns Hopkins Applied Physics Laboratory",
+    short: "JHU APL",
+    kind: "Research",
+    href: "https://www.jhuapl.edu/",
+    logo: { src: "/partners/apl.png", width: 431, height: 407 },
   },
 ];
