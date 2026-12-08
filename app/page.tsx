@@ -61,24 +61,32 @@ export default function Home() {
           <p className="section-mono-label">SUPPORTED BY</p>
           <h2 className="section-title partners-title">Partners</h2>
           <p className="partners-copy reveal-fade">Buckeye Defense works with organizations across government, the military, industry, research, and Ohio State. Their support funds student projects and connects members with mentors working on real defense problems.</p>
-          <ul className="partners-grid">
-            {PARTNERS.map((p, i) => (
-              <li key={p.short} className="partner-cell reveal-fade" style={{ transitionDelay: `${i * 80}ms` }}>
-                <a href={p.href} target={p.href ? "_blank" : undefined} rel={p.href ? "noopener noreferrer" : undefined} className="partner-tile">
-                  <span className="partner-kind">{p.kind}</span>
-                  {p.logo ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img className="partner-logo" src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={p.name} loading="lazy" />
-                  ) : (
-                    <>
-                      <span className="partner-short">{p.short}</span>
-                      <span className="partner-name">{p.name}</span>
-                    </>
-                  )}
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="partners-marquee reveal-fade">
+            <ul className="partners-track">
+              {[...PARTNERS, ...PARTNERS].map((p, i) => {
+                const dup = i >= PARTNERS.length;
+                return (
+                  <li key={`${p.short}-${i}`} className="partner-item" aria-hidden={dup || undefined}>
+                    <a
+                      href={p.href}
+                      target={p.href ? "_blank" : undefined}
+                      rel={p.href ? "noopener noreferrer" : undefined}
+                      tabIndex={dup ? -1 : undefined}
+                      className="partner-link"
+                      title={p.name}
+                    >
+                      {p.logo ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img className="partner-logo" src={p.logo.src} width={p.logo.width} height={p.logo.height} alt={dup ? "" : p.name} />
+                      ) : (
+                        <span className="partner-short">{p.short}</span>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
         </div>
       </section>
 
